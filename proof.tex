@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Can a sliding knot carry a balanced mode?},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}STRING DYNAMICS \quad / \quad SLIDING KNOTS}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\proj}{\Pi}
+\newcommand{\cp}{\mathcal P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+{\sffamily\color{green}RESEARCH NOTE \quad / \quad ELASTIC LOOPS}\par
+{\Huge\bfseries\color{ink}Can a sliding knot carry a balanced mode?\par}
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{A test before nonlinear continuation}
+A closed Hookean string can slide steadily along any fixed knotted curve at uniform stretch. Can an oscillation about it avoid a mean force imbalance at second order?
+
+Let $C:\R/L\mathbb Z\to\R^3$ be a real-analytic embedded loop of nontrivial knot type, meaning it is not ambient isotopic to a circle. The coordinate is natural length, $\abs{C'}=\nu>1$ is constant, $T=C'/\nu$, $\mu=1/\nu$ and $c=\sqrt{1-\mu}$. Set $\proj=I-TT^\top$.
+
+\textbf{Open question.} Do there exist such a $C$, $L>0$, $\nu>1$, frequency $\omega>0$, nonzero periodic $V:\R/L\mathbb Z\to\C^3$ of class $C^2$ and a constant vector $D\in\R^3$ satisfying both
+\[
+ \begin{aligned}
+ -\omega^2 V+2\ii c\omega V' &=\mu(Tp)',\qquad p=T\cdot V',\\
+ \proj\,\Re(\bar p V')&=\proj D
+ \end{aligned}                                                     \tag{1}
+\]
+pointwise? We call such a mode balanced. There is no prescribed temporal return in the material coordinate. The frequency is measured after removing the steady material slide.
+
+\subt{What is proved here}
+We derive (1) and show that the second condition is necessary and sufficient for solving the second-order \emph{mean} equation. The test rules out both reference knot shapes used in [1] at every stretch, and fails on an open dense set of analytic shapes within each nontrivial knot type. An exceptional curve passing the test would still face the oscillatory second-order equation and higher orders.
+\page{1 \quad The force balance behind the test}
+Use units in which the reference linear mass density and stiffness are both one. The force law at a tangent displacement $q$ is $(1-1/|q|)q$. With no bending energy, gravity, drag or contact, the material equation is
+\[
+ r_{tt}=\partial_s\big[(1-1/|r_s|)r_s\big].
+\]
+Then $r(s,t)=C(s+ct)$ solves the equation since $c^2=1-1/\nu$. For oscillations consider
+\[
+ r(s,t)=R_\epsilon(\xi,\tau),\qquad
+ \xi=s+c_\epsilon t,\quad \tau=\omega_\epsilon t,
+\]
+with $R_\epsilon$ periodic of periods $L,2\pi$. This allows a change in relabeling speed but no added spatial rotation. Assume smooth expansions through second order with their required derivatives, $c_0=c$, $\omega_0=\omega>0$ and
+\[
+ R_\epsilon=C+\epsilon(Y+\Re(V\ee^{\ii\tau}))+\epsilon^2 Z+o(\epsilon^2),
+\]
+where $Y$ is real and independent of $\tau$. Primes denote $\xi$ derivatives in this frame. Substitution gives
+\[
+ \omega_\epsilon^2 R_{\tau\tau}+2c_\epsilon\omega_\epsilon R'_\tau
+ =\partial_\xi\left[(1-c_\epsilon^2-1/|R'|)R'\right].                \tag{2}
+\]
+At first order the oscillatory equation is the first line of (1). Integrating that line around the loop shows $\int_0^L V\,\dd \xi=0$, as expected for a free center of mass.
+
+\subt{A mean stress vector}
+The average of the bracket in (2) over $\tau$ must be a constant vector in $\xi$. Write $c_\epsilon=c+\epsilon c_1+O(\epsilon^2)$. At order one in $\epsilon$ the vector is
+\[
+ \left(\mu T\cdot Y'-2c c_1\nu\right) T .
+\]
+It must vanish since $T$ cannot be everywhere parallel to one fixed line on a regular closed curve. In particular the mean of the first variation of the scalar factor in the bracket vanishes pointwise.
+\page{2 \quad Exactly the mean equation}
+The scalar factor $1-c_\epsilon^2-1/|R'|$ has zero constant term. Its linear term, after Section 1, is
+\[
+ \epsilon\,\nu^{-2}\Re(p\ee^{\ii\tau}).
+\]
+At second order, projecting the mean bracket perpendicular to $T$ leaves only the product of this term with the transverse oscillation in $R'$. Its coefficient is
+\[
+ \frac1{2\nu^2}\proj\,\Re(\bar p V').
+\]
+Thus the mean equation requires the second line of (1), with $D$ equal to $2\nu^2$ times the constant coefficient vector. In particular this condition survives any choice of $Y$ and speed changes that solve the first-order equation.
+
+\subt{Conversely}
+Suppose (1) holds. Choose $Y=0$, $c_\epsilon=c$ and $\omega_\epsilon=\omega$. Let $Z_0$ denote the unknown mean of $Z$. At second order the mean bracket is
+\[
+ \left[\mu T\cdot Z_0'+\frac{\abs{\proj V'}^2}{4\nu^2}\right]T
+      +\frac1{2\nu^2}\proj\,\Re(\bar p V').
+\]
+Indeed the second-order longitudinal stress for the increment $q$ in $\nu T+q$ is $\abs{\proj q}^2/(2\nu^2)$, and the temporal average of the squared real harmonic has a factor $1/2$. Equality to $D/(2\nu^2)$ therefore prescribes just one real scalar $T\cdot Z_0'=f$.
+
+Take $Z_0'=fT+\proj a$ with constant vector $a$ chosen to give zero integral. This works because $\int_0^L\proj\,\dd \xi$ is positive definite. A null vector would be parallel to all tangents. Integrating gives the required periodic $Z_0$.
+
+This equivalence concerns one harmonic at first order. A leading perturbation involving several temporal frequencies would generate a sum of mean terms, which need not pass the present test individually.
+\page{3 \quad A four-component linear system}
+Define
+\[
+ h=\frac{\mu}{2c},\qquad \sigma=\frac{\omega}{2c},\qquad
+ \kappa=2+\frac{2c}{h}>2,\qquad w=\ii\omega V.
+\]
+Introduce complex unknowns $A\in\C^3$ and $b\in\C$ by
+\[
+ A=\ee^{\ii\sigma\xi}(w-hpT),\qquad b=\ee^{\ii\sigma\xi}hp.
+\]
+The linear equation becomes
+\[
+ A'=-\ii\sigma bT,\qquad
+ b'=\ii\sigma(T\cdot A+\kappa b).                                     \tag{3}
+\]
+Indeed $w'-h(Tp)'=-\ii\sigma w$, while taking the tangent component of (1) gives $\mu p'=\ii\omega(2cp+T\cdot w)$. The transformed boundary condition is
+\[
+ (A,b)(\xi+L)=\ee^{\ii\sigma L}(A,b)(\xi).
+\]
+Conversely (3) with this condition gives a periodic $w=\ee^{-\ii\sigma\xi}(A+bT)$ with $T\cdot w'=\ii\omega \ee^{-\ii\sigma\xi} b/h$. This recovers the linear equation with $V=w/(\ii\omega)$ and $p=T\cdot V'$. A nonzero solution cannot have $w$ identically zero. All solutions of (3) are real-analytic in $\xi$ since $T$ is.
+
+\subt{Transforming the second condition}
+Taking the perpendicular component of $w'-h(Tp)'=-\ii\sigma w$ gives
+\[
+ \proj V'=-\frac1{2c}\proj w+\frac h{\ii\omega}p T'.
+\]
+Multiplication by $\bar p$ and taking the real part eliminates the $T'$ term. Hence the mean test is equivalent to
+\[
+ U:=\Re(\bar b A)=F+\lambda T,\qquad F=-2chD,                          \tag{4}
+\]
+for a real scalar function $\lambda$. The vector $F$ is constant and is unique whenever it exists, since the tangents are not all parallel. The scalar is periodic and analytic by (3) and (4).
+\page{4 \quad First integrals}
+Use the periodic quantities
+\[
+ P=|b|^2,\qquad N=\Re A\times\Im A,\qquad W=\Im(\bar b A).
+\]
+The letter $N$ here denotes a vector, with no normalization. Direct differentiation in (3) gives
+\[
+ \begin{aligned}
+ P'&=-2\sigma T\cdot W=(|A|^2)',\\
+ N'&=\sigma T\times U=\sigma T\times F,\\
+ U'&=\sigma(N\times T+\kappa W).
+ \end{aligned}                                                        \tag{5}
+\]
+For instance if $A=X+\ii Y$, then $\Im((T\cdot\bar A)A)=(X\times Y)\times T$. Since $U'\cdot T=\lambda'$, the following quantities are constant:
+\[
+ H=|A|^2-P,\qquad K=\lambda+\kappa P/2,\qquad
+ N_0=N-\frac{\sigma}{\nu}C\times F,\qquad J=F\cdot N .
+\]
+All vector products involving $U,W,N$ here and below are real.
+
+\subt{Identities that remove the complex mode}
+By direct algebra,
+\[
+ U\cdot N=0,\qquad U\times W=P N,\qquad |U|^2+|W|^2=P(P+H).
+\]
+In particular (4) implies
+\[
+ \lambda\,T\cdot N=-J.                                                \tag{6}
+\]
+Taking the cross product of $U$ with the last equation of (5) yields
+\[
+ U\times U'=\sigma(2K+F\cdot T-\lambda)N .                             \tag{7}
+\]
+This uses $U\times(N\times T)=(U\cdot T)N$. When $J\ne0$, (6) determines $\lambda$ from the curve and the constants alone. Thus (7) is a differential constraint on the shape, independent of the unknown oscillation. The next section shows that the restriction $J\ne0$ is automatic for a nonplanar analytic loop satisfying (1).
+\page{5 \quad Degenerate cases}
+Suppose throughout this section that the mode is nonzero and the analytic closed curve is nonplanar. In particular $T$ cannot be constant on any open arc.
+
+\subt{First, $\lambda$ cannot vanish identically}
+Otherwise $U=F$ and $P$ is constant. If $N$ is not identically zero, (7) and analyticity give $2K+F\cdot T=0$ everywhere. Integration and closure give $K=0$, hence $P=0$.
+
+If $N$ is identically zero, then $T\times F=0$ by (5), forcing $F=0$. Also $W=0$ by the last equation of (5). Thus $\bar b A=0$. If the constant $P$ were positive, $A$ would vanish everywhere, contradicting (3). So again $P=0$.
+
+In either case $b=0$. Then $A$ is a nonzero constant complex vector orthogonal to every $T$, putting the curve in a plane. This is a contradiction.
+
+\subt{Second, $J$ cannot be zero}
+Suppose $J=0$. On an open arc with $\lambda\ne0$, (6) gives $T\cdot N=0$. If $N$ is nonzero somewhere, shrink the arc to have $N\ne0$ throughout, possible by analyticity. Both $F$ and $T$ are then perpendicular to $N$. Thus $N'=\sigma T\times F$ is parallel to $N$, so the direction of $N$ is constant on that arc. The arc lies in a plane and analyticity places the whole curve in that plane.
+
+In the remaining case $N$ vanishes identically and $T\times F=0$, so $F=0$. Then $U=\lambda T$ and $U\times W=0$. On the chosen arc $W$ is parallel to $T$. But $U'=\sigma\kappa W$, so $\lambda T'=0$ there. This again contradicts nonplanarity.
+
+We conclude that $J\ne0$. Equation (6) now shows that neither $\lambda$ nor $T\cdot N$ can vanish anywhere.
+\page{6 \quad A speed obstruction}
+Let the same curve be parametrized by a regular real-analytic variable $t$, so $v=C_t$, $r=\sqrt{v\cdot v}$, $T=v/r$ and $\partial_\xi=(\nu/r)\partial_t$. Here $t$ is only a shape parameter. Suppose a field $\mathcal F$ of real meromorphic functions on the parameter interval contains the real constants and the three components of $C$, and is closed under $\partial_t$. For example one may use rational functions of $\sin t,\cos t$ for a trigonometric curve.
+
+\textbf{Claim.} A nonplanar analytic loop satisfying (1) must have $v\cdot v$ a square in every such $\mathcal F$.
+
+Suppose otherwise. In the quadratic field extension $\mathcal F(r)$ let $\iota$ fix $\mathcal F$ and send $r$ to $-r$. We may work with germs on a regular arc. The involution commutes with $\partial_t$ because $r_t=(v\cdot v)_t/(2r)$. Thus it reverses the sign of the operator $\partial_\xi$, in the sense $\iota(f')=-(\iota f)'$.
+
+\subt{Only the real identities are needed}
+By Sections 4 and 5,
+\[
+ N=N_0+\frac{\sigma}{\nu}C\times F,\quad
+ \lambda=-\frac J{T\cdot N},\quad U=F+\lambda T,\quad
+ W=\frac{U'/\sigma-N\times T}{\kappa}.
+\]
+All four quantities therefore belong to $\mathcal F(r)$ componentwise, regardless of the field containing the mode. Under $\iota$, $N$ and $U$ are fixed, while $T,\lambda,W$ change sign. In (7) the left side changes sign, forcing $K=0$ since $\sigma N$ never vanishes. Then $P=-2\lambda/\kappa$ also changes sign and is nowhere zero. Applying $\iota$ to $|U|^2+|W|^2=P(P+H)$ gives $H=0$ since the squared norms on the left are sums of real squares.
+
+It follows in the physical solution that $|U|\le P$, and
+\[
+ F\cdot T=U\cdot T-\lambda\ge (\kappa/2-1)P>0.
+\]
+This contradicts closure. The sign reversal here is only an algebraic test of identities. It need not produce a physical second motion.
+\page{7 \quad Two specific knotted curves}
+Tufillaro [1, Section V] tests a ripple on a trefoil and a figure eight. In his shape parameters, before constant scaling and conversion to uniform speed, these are
+\[
+ \begin{aligned}
+ C_{\rm t}(t)&=(\sin t+2\sin 2t,\ \cos t-2\cos 2t,\ -\sin 3t),\\
+ C_{\rm f}(t)&=((2+\cos 2t)\cos 3t,\ (2+\cos 2t)\sin 3t,\ \sin 4t).
+ \end{aligned}
+\]
+They are nonplanar by their Fourier coefficients. The two squared speeds are
+\[
+ \begin{aligned}
+ 17+8x+9x^2,\qquad & x=\cos 3t,\\
+ 64x^4-59x^2+36x+56,\qquad & x=\cos 2t .
+ \end{aligned}
+\]
+Indeed the horizontal squared speeds are respectively $17+8\cos 3t$ and $4\sin^2 2t+9(2+\cos 2t)^2$. Both are strictly positive. The squared vertical speeds are $9\cos^2 3t$ and $16\cos^2 4t$.
+
+\subt{Why neither speed is rational in the trigonometric functions}
+Work in the larger complex field $\C(z)$ with $z=\ee^{\ii t}$, which contains both $\cos t$ and $\sin t$. The quadratic has nonzero discriminant. The quartic cannot be a polynomial square even over $\C$, since the absence of a cubic term would force a square root with zero linear coefficient, contrary to the nonzero linear term in the quartic. Each polynomial therefore has some finite root of odd multiplicity. Neither $1$ nor $-1$ is a root.
+
+For $x=(z^m+z^{-m})/2$, any such root has nonzero finite preimages and $x'(z)\ne0$ at all of them, since the only finite critical values on $\C\setminus\{0\}$ are $\pm1$. The odd multiplicity persists. Thus neither squared speed is a square in $\C(z)$, and a fortiori neither is a square in the real field $\R(\sin t,\cos t)$.
+
+The test survives any constant scaling. Section 6 therefore excludes balanced single modes for both curves at \emph{all} stretches $\nu>1$. We use nonplanarity here without relying on a topological classification of either example.
+\page{8 \quad Why exceptions would be rare}
+There is also a local restriction using only finitely many derivatives of the tangent. Parametrize the curve by geometric arc length $\ell$ and write dots for its derivatives in that variable. Put $\gamma=\sigma/\nu>0$. Equations (3)--(5) imply
+\[
+ \begin{aligned}
+ \dot T&=\gamma(I-TT^\top)(N\times T+\kappa W)/\lambda,\\
+ \dot A&=-\ii\gamma bT,\qquad
+ \dot b=\ii\gamma(T\cdot A+\kappa b),\\
+ \dot\lambda&=\gamma\kappa\,T\cdot W .
+ \end{aligned}                                                       \tag{8}
+\]
+The right sides are rational in real variables since $N,W$ are polynomial in real and imaginary parts. Section 5 justifies every division by $\lambda$.
+
+The initial tangent needs two real parameters. The complex pair $(A,b)$ has eight real entries and cannot vanish simultaneously at a point by uniqueness for (3). Multiply it throughout by a nonzero complex constant to make a selected nonzero component equal to one. This rescales $\lambda$ and $F$ by the modulus squared and leaves the tangent unchanged. Thus six real entries remain, with four possible choices of normalization. Including $\lambda,\gamma,\kappa$ gives eleven initial real parameters.
+
+\subt{A polynomial restriction}
+Fix stereographic coordinates for $T$ near a marked point. On either of two sphere charts their values and first five derivatives with respect to $\ell$ are twelve real numbers. For each normalization the twelve numbers are rational functions of the eleven parameters by repeated differentiation of (8). Thus they obey a nontrivial polynomial relation. For example products of total degree at most $m$ in twelve rational functions give order $m^{12}$ formal monomials. Clearing a common denominator to power $m$ leaves polynomials of degree $O(m)$ in eleven variables, spanning dimension $O(m^{11})$. For large $m$ there is a nonzero formal relation.
+
+Multiply the four nonzero relations for the four normalizations on the chosen chart. Its zero set is closed and has empty interior in the twelve-dimensional space. This is an exclusion by an algebraic relation, independent of whether any compatible initial state produces a closed orbit.
+\page{9 \quad Perturbing shapes and checking scope}
+Work with marked regular real-analytic embeddings of a parameter circle in $\R^3$, using the relative $C^6$ topology. We permit all lengths and stretches. Near any embedding use a sphere chart containing its tangent at the mark. Small perturbations can realize an open neighborhood of the twelve tangent coordinates in Section 8.
+
+To see this, fix the original positive speed as a function of the shape parameter $t$ near the mark. For any nearby desired five derivatives and value in the sphere chart, take the corresponding Taylor polynomial in geometric arc length there. Invert the chart, compose with the prescribed arc length as a function of $t$, and multiply by the original speed. The resulting vector specifies the first six derivatives of a nearby curve at the mark by using it as the desired velocity to fifth order. These derivatives are close to the original ones.
+
+Realize these finite changes globally by adding a small vector trigonometric polynomial. With the mark at $t=0$, the functions $(\sin t)^j$ for $1\le j\le6$ have triangular Taylor coefficients with nonzero diagonal. Thus all changes can be prescribed with arbitrarily small $C^6$ norm as the desired changes tend to zero. Small $C^1$ changes of a compact regular embedding preserve embedding and knot type by the tubular neighborhood description, or by interpolating through sufficiently close embeddings and applying isotopy extension.
+
+Consequently the open sets failing the polynomial relation on a sphere chart together form an open dense exclusion set within each nontrivial knot type. The nontriviality ensures nonplanarity since a planar simple loop is unknotted. Independently, (5) and (6) give another necessary condition. The function $T\cdot N$ has fixed nonzero sign. Integrating over the loop gives
+\[
+ 0\ne\int_0^L T\cdot N\,\dd\xi
+    =-\frac{\sigma}{\nu^2}F\cdot\oint C\times\dd C .
+\]
+In particular the vector area cannot vanish.
+
+\subt{A planar control}
+On any smooth planar loop take a constant real unit normal $e$ to the plane and $V=e\exp(-2\pi\ii m\xi/L)$ for an integer $m>0$. Then $p=0$ and $\omega=4\pi cm/L$ solves (1) with $D=0$. Thus the obstruction for nonplanar curves cannot be applied unchanged to a planar one.
+\page{10 \quad A second obstruction when the speed is rational}
+The square test has a natural limitation. Some knotted curves have speed that is itself a trigonometric polynomial. In this section we derive a further test and construct such a trefoil.
+
+Take the dot product of (7) with $T$. Using (4) and (6) gives
+\[
+ \lambda^2 F\cdot(T\times T')=\sigma J(2K+F\cdot T-\lambda).
+\]
+In the general shape parameter $t$ of Section 6 put
+\[
+ G=v\cdot N=v\cdot N_0+(\sigma/\nu) F\cdot(v\times C).
+\]
+Then $\lambda=-Jr/G$ and $T\times T'=\nu(v\times v_t)/r^3$. Clearing denominators yields
+\[
+ \nu J F\cdot(v\times v_t)
+   =\sigma\left[(2Kr+F\cdot v)G^2+Jr^2G\right].                     \tag{9}
+\]
+For a finite trigonometric series with trigonometric speed this is a polynomial identity in $\ee^{\ii t}$ and $\ee^{-\ii t}$. The nonzero constant $J$ and vector $F$ are essential.
+
+\subt{A trefoil with polynomial speed}
+For $0<d\le1/10$ let $\theta=3t$, $E=\ee^{\ii\theta}$, and put
+\[
+ \begin{aligned}
+ H_d(E)&=\tfrac12+\tfrac{2d}{5}E+\tfrac{d^2}{8}E^2+\tfrac{d^2}{4}E^{-2},\\
+ C_x+\ii C_y&=\ee^{2\ii t}H_d(E),\\
+ C_z&=\tfrac{2d}{3}\sin\theta+\tfrac{d^2}{3}\sin(2\theta).
+ \end{aligned}
+\]
+This curve has speed $r=1+2d\cos\theta+2d^2>0$. Indeed for $a=\ee^{\ii t}(1+d E)$ and $b=d\ee^{-2\ii t}$ its velocity satisfies
+\[
+ v_x+\ii v_y=\ii(a^2-b^2),\qquad v_z=2\Re(a\bar b).
+\]
+Thus $v\cdot v=(|a|^2+|b|^2)^2$. The letter $b$ in this calculation is unrelated to the mode.
+\page{11 \quad Knot type and exclusion}
+The real part of $H_d$ is positive by the triangle inequality. Moreover $|H_d|^2$ is strictly increasing as a function of $x=\cos\theta$ on $[-1,1]$. To check this, write $a_j$ for the four positive coefficients of $E^j$ in $H_d$. In the derivative of the squared modulus the pair $(1,0)$ contributes $2d/5$. The sum of the remaining absolute contributions is at most
+\[
+ 2\!\!\sum_{\substack{j>k\\(j,k)\ne(1,0)}} (j-k)^2a_ja_k
+ =\tfrac32d^2+\tfrac{19}{10}d^3+d^4 <2d^2 ,
+\]
+using $|T'_j(x)|\le j^2$ for the Chebyshev polynomials. This is smaller than $2d/5$.
+
+The meridian $(|H_d|,C_z)$ is therefore simple and regular as $\theta$ goes around once. The height has the sign of $\sin\theta$ since it equals $(2d/3)\sin\theta(1+d\cos\theta)$. The two turning points in radius have nonzero height derivative. If two values of $t$ give the same spatial point, first $3t$ and then $2t$ must agree modulo $2\pi$, so the curve is embedded. The angular correction $\arg H_d$ is a periodic real function and may be deformed to zero without losing this property. Interpolating the radius to $1/2+(2d/5)\cos\theta$ and the height to $(2d/3)\sin\theta$ preserves the strict monotonicity and sign just used. This gives the standard $(2,3)$ torus knot up to elliptical cross section.
+
+\subt{Comparing highest harmonics in (9)}
+If $F$ has a nonzero horizontal component, $F\cdot v$ has degree eight, and $G$ has degree fourteen. In fact the frequency-eight horizontal coefficient is a nonzero complex multiple of $(1,-\ii,0)$ and the frequency-six vertical coefficient is nonzero. Their contribution to $v\times C$ at fourteen has the nonzero difference of frequencies as a factor, so no nonzero real horizontal projection kills it.
+
+For vertical $F\ne0$, the degrees become six and twelve. The axial component of $v\times C$ at twelve comes from the horizontal frequencies eight and four, with opposite complex polarizations because $C_x+\ii C_y$ has frequencies eight and minus four. Their cross product and frequency difference are nonzero. No other pair contributes there to the axial component.
+
+Thus the first term inside the brackets of (9) has degree 36 or 30. The second has degree at most 20, and the left side at most 16. This contradiction excludes the entire family.
+\page{12 \quad Checking a proposed shape}
+\includegraphics[width=\linewidth]{knots.png}
+The first two projections show the shapes from [1]. The third shows the example of Section 10 at $d=1/10$ viewed at a slight tilt. The plots use separate scales. The color varies with viewing depth.
+
+\subt{What the exclusion program checks}
+In \texttt{verify.py}, encode a finite trigonometric curve by its integer cosine and sine vectors, omitting any constant translation. Rational coefficients can be rescaled to integers. The program requires rank three of these vectors, equivalent to nonplanarity by Fourier uniqueness. Let $n$ be the largest frequency. With $u=\tan(t/2)$ one has
+\[
+ \ee^{\ii j t}=(1+\ii u)^{2j}/(1+u^2)^j.
+\]
+The program computes the squared speed in the original $t$ parameter as $P(u)/(1+u^2)^{2n}$. It checks that the numerator has degree $4n$ with positive leading coefficient and no real roots. This includes regularity at the omitted point $t=\pi$. An odd-multiplicity root in the exact square-free factorization of $P$ then excludes balance by Section 6, since every rational trigonometric function belongs to $\R(u)$.
+
+The two records in \texttt{curves.json} give 12 and 16 distinct roots of odd multiplicity respectively. The second shape has been scaled by two. The program proves an obstruction for the input shape, without checking its knot type. Failure to obtain this certificate implies nothing about existence of a balanced mode. In particular the third example passes the square condition and needs the separate argument of Section 11.
+
+\page{13 \quad What remains open}
+The problem asks about the first time harmonic and the mean stress only. A positive answer requires a nontrivially knotted analytic loop and one nonzero harmonic solving (1). For example one could use a solution of (8) together with the original algebraic constraints, spatial closure, knot verification and the twisted return condition of Section 3. Local initial data alone would be insufficient. A negative answer has to exclude all such analytic knots, including shapes outside the finite Fourier class. The polynomial restriction in Section 8 does not determine whether the exceptional set contains an example.
+
+\subt{Relation to earlier work}
+Tufillaro [1] studies relative periodic motions of free spinning loops and explicitly raises the question of periodic flapping of Hookean knots. The examples of Section 7 come from that paper. Tests of a prescribed initial ripple over finitely many trips do not exclude a different mode, a different period, or a change to the initial velocity. The exact mean condition studied here concerns a separate question about the local expansion before nonlinear continuation. All exclusions in this note are limited to that condition.
+
+Steady axial motions of elastic strings and stability of the family of sliding shapes have a longer history [2,3], as reviewed in [1]. Here changing the base curve yields a family of steady slides, while an oscillatory mode must satisfy both a linear wave equation and the quadratic condition. We do not require the full motion to close after a material circuit. The analysis does not treat a spatial rotation accumulated in addition to the relabeling drift, and it leaves finite-amplitude periodic motions open.
+
+\subt{References}
+\raggedright
+[1] N. B. Tufillaro. Relative periodic orbits of a free spinning loop. \href{https://arxiv.org/abs/2611.23582v2}{arXiv:2611.23582v2} (2026), Sections II and V, especially Table VII and the discussion on p.~12.
+
+[2] T. J. Healey and J. N. Papadopoulos. Steady axial motions of strings. \emph{Journal of Applied Mechanics} 57, 785--787 (1990). \href{https://doi.org/10.1115/1.2897094}{doi:10.1115/1.2897094}.
+
+[3] T. J. Healey. Stability of axial motions of nonlinearly elastic loops. \emph{Zeitschrift f\"ur angewandte Mathematik und Physik} 47, 809--816 (1996). \href{https://doi.org/10.1007/BF00915277}{doi:10.1007/BF00915277}.
+\end{document}

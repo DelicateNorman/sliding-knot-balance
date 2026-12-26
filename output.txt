@@ -1,0 +1,6 @@
+curve 1 highest order 3 speed numerator degree 12 odd roots 12
+curve 2 highest order 5 speed numerator degree 20 odd roots 16
+first integrals and polynomial-speed trefoil identities passed
+rejected 13 negative controls and accepted a rescaled example
+all speed samples and leading harmonics passed
+120 independent local mode tests passed
